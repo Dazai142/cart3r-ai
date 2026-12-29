@@ -2,7 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "summer-voice-c4be",
   "main": "cloudflare-worker.js",
-  "compatibility_date": "2026-12-30",
+  "compatibility_date": "2026-12-29",
   "ai": {
     "binding": "AI"
   }
