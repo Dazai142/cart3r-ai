@@ -1,3 +1,4 @@
+// CART3R AI Worker — deployment trigger update
 const ALLOWED_ORIGIN = "https://dazai142.github.io";
 const MODEL = "@cf/google/gemma-4-26b-a4b-it";
 
