@@ -19,4 +19,4 @@ $("#clearBtn").onclick=()=>{if(confirm("Удалить всю историю п�
 const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(SpeechRecognition){const rec=new SpeechRecognition();rec.continuous=false;rec.interimResults=true;rec.onstart=()=>{mic.classList.add("listening");setStatus("СЛУШАЮ…")};rec.onend=()=>{mic.classList.remove("listening");setStatus("ГОТОВ К РАБОТЕ")};rec.onerror=e=>{mic.classList.remove("listening");setStatus("МИКРОФОН: "+e.error)};rec.onresult=e=>{let s="";for(let i=e.resultIndex;i<e.results.length;i++)s+=e.results[i][0].transcript;promptBox.value=s};mic.onclick=()=>{try{rec.lang=settings.lang||"ru-RU";rec.start()}catch(e){setStatus("РАСПОЗНАВАНИЕ УЖЕ ЗАПУЩЕНО")}}}
 else{mic.onclick=()=>alert("Распознавание речи недоступно в этом браузере. Используй диктовку клавиатуры iPhone.");}
-if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
