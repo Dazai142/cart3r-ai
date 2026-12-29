@@ -1,10 +1,9 @@
 const ALLOWED_ORIGIN = "https://dazai142.github.io";
-const MODEL = "@cf/meta/llama-3.1-8b-instruct";
+const MODEL = "@cf/google/gemma-4-26b-a4b-it";
 
-function cors(origin) {
-  const allowed = origin === ALLOWED_ORIGIN ? origin : ALLOWED_ORIGIN;
+function cors() {
   return {
-    "Access-Control-Allow-Origin": allowed,
+    "Access-Control-Allow-Origin": ALLOWED_ORIGIN,
     "Access-Control-Allow-Methods": "POST, OPTIONS, GET",
     "Access-Control-Allow-Headers": "Content-Type",
     "Vary": "Origin"
@@ -13,8 +12,7 @@ function cors(origin) {
 
 export default {
   async fetch(request, env) {
-    const origin = request.headers.get("Origin") || "";
-    const headers = cors(origin);
+    const headers = cors();
 
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers });
@@ -30,21 +28,17 @@ export default {
     }
 
     if (!env.AI) {
-      return Response.json(
-        { error: "Workers AI binding не подключён. Добавь binding с именем AI." },
-        { status: 503, headers }
-      );
+      return Response.json({ error: "Workers AI binding AI is not configured." }, { status: 503, headers });
     }
 
     try {
       const body = await request.json();
-      const incoming = Array.isArray(body.messages) ? body.messages : [];
-      const messages = incoming
+      const messages = (Array.isArray(body.messages) ? body.messages : [])
         .filter(m => m && ["user", "assistant", "system"].includes(m.role) && typeof m.content === "string")
         .slice(-20)
         .map(m => ({ role: m.role, content: m.content.slice(0, 6000) }));
 
-      if (!messages.length || !messages.some(m => m.role === "user")) {
+      if (!messages.some(m => m.role === "user")) {
         return Response.json({ error: "Отправь текстовое сообщение." }, { status: 400, headers });
       }
 
@@ -57,15 +51,11 @@ export default {
 
       const result = await env.AI.run(MODEL, {
         messages,
-        max_tokens: 700
+        max_tokens: 700,
+        chat_template_kwargs: { enable_thinking: false }
       });
 
-      const reply =
-        result?.response ||
-        result?.choices?.[0]?.message?.content ||
-        result?.output_text ||
-        "";
-
+      const reply = result?.response || result?.choices?.[0]?.message?.content || "";
       if (!reply) {
         return Response.json({ error: "Модель не вернула текстовый ответ." }, { status: 502, headers });
       }
