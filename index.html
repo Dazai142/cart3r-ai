@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101014">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="CART3R AI">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="stylesheet" href="/style.css">
+  <title>CART3R AI</title>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div class="brand"><div class="logo">C</div><div><b>CART3R AI</b><small>PERSONAL AI ASSISTANT</small></div></div>
+      <button id="settingsBtn" class="iconbtn" aria-label="Настройки">⚙</button>
+    </header>
+    <div class="statusline"><span class="dot"></span><span id="status">ГОТОВ К РАБОТЕ</span><span class="mode">CLOUD AI</span></div>
+    <section id="chat" class="chat" aria-live="polite">
+      <article class="msg assistant"><div class="avatar">C</div><div class="bubble"><b>Привет. Я CART3R.</b><p>Твой персональный AI-помощник. Напиши сообщение или нажми на микрофон, чтобы поговорить.</p></div></article>
+    </section>
+    <div class="composer">
+      <textarea id="prompt" rows="1" placeholder="Напиши CART3R..." enterkeyhint="send"></textarea>
+      <button id="micBtn" class="round mic" aria-label="Голосовой ввод">🎙</button>
+      <button id="sendBtn" class="round send" aria-label="Отправить">➤</button>
+    </div>
+    <footer><span>Ваши диалоги сохраняются на этом устройстве</span><button id="clearBtn">Очистить</button></footer>
+  </main>
+
+  <dialog id="settings">
+    <form method="dialog" class="settings">
+      <div class="modalhead"><h2>Настройки CART3R</h2><button class="iconbtn" value="cancel">✕</button></div>
+      <label>Адрес AI-сервера (HTTPS)<input id="apiUrl" type="url" placeholder="https://your-server.example.com"></label>
+      <label>Язык распознавания речи<select id="lang"><option value="ru-RU">Русский</option><option value="de-DE">Deutsch</option><option value="en-US">English</option></select></label>
+      <label class="check"><input id="speakOn" type="checkbox" checked> Озвучивать ответы</label>
+      <p class="hint">Для AI-ответов нужен сервер CART3R с API-ключом. Не вставляй секретный API-ключ в эту страницу.</p>
+      <button id="saveSettings" class="primary" value="save">Сохранить</button>
+    </form>
+  </dialog>
+  <script src="/app.js"></script>
+</body>
+</html>
